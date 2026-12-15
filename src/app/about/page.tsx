@@ -38,7 +38,7 @@ export default function AboutPage() {
               <h1>Serial entrepreneur and operator.</h1>
             </div>
             <p className="entity-about-intro">
-              {SHORT_BIO} BDA acquired Harper+Scott in 2025. Blue Monkey Beverage acquired Local Weather in 2026. Michael shares business ideas in his video series Would You Build It? and publishes The Operator’s Note every Sunday.
+              {SHORT_BIO} BDA acquired Harper+Scott in 2025. Blue Monkey Beverage acquired Local Weather in 2026. In his daily series <Link href="/ideas">Would You Build It?</Link>, Michael shows how he’d test a business idea with a first customer. He publishes The Operator’s Note every Sunday.
             </p>
           </header>
 

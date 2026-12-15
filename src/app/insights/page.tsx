@@ -7,7 +7,7 @@ import { insights } from "@/lib/insights";
 import { DEFAULT_SOCIAL_IMAGE, SITE_URL } from "@/lib/site";
 
 const title = "Insights for Founders and Operators";
-const description = "Practical frameworks from Michael Scott Cohen on branded merchandise, building and selling companies, relationships, and applied AI workflows.";
+const description = "Business ideas, first customer examples and lessons on building and selling companies from Michael Scott Cohen, co-founder of Harper+Scott and Local Weather.";
 
 export const metadata: Metadata = {
   title,
@@ -35,7 +35,8 @@ export default function InsightsPage() {
         <section className="content-shell content-hero">
           <p className="content-kicker">Inside the work</p>
           <h1>Insights for founders and operators.</h1>
-          <p className="content-deck">Specific lessons from building brands, teams, systems, and companies—written to help someone make a better decision.</p>
+          <p className="content-deck">Pick a business idea, figure out who would pay for it and work out what the first sale could earn you.</p>
+          <p><Link className="text-link" href="/ideas">Browse Would You Build It? by day or topic →</Link></p>
         </section>
         <section className="content-shell card-list" aria-label="Insights">
           {insights.map((item) => (

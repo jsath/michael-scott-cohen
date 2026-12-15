@@ -91,8 +91,8 @@ test("company records use one source and cite acquisition claims", async () => {
   assert.doesNotMatch(content, /Investor and operator helping Cyndra/);
   assert.match(companies, /bda-acquires-harper-plus-scott/);
   assert.match(companies, /official site/);
-  assert.match(site, /home: "2026-12-09"/);
-  assert.match(site, /about: "2026-12-09"/);
+  assert.match(site, /home: "2026-12-14"/);
+  assert.match(site, /about: "2026-12-14"/);
 });
 
 test("social image is a real, correctly sized JPEG artifact", async () => {

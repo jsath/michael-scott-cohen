@@ -1,3 +1,4 @@
+import { ideaGuides } from "./idea-guides";
 import { merchGuides } from "./merch-guides";
 import { merchPricing } from "./merch-pricing";
 import { CONTENT_DATES } from "./site";
@@ -16,6 +17,7 @@ export type Insight = {
   title: string;
   description: string;
   eyebrow: string;
+  series?: "would-you-build-it";
   published: string;
   updated?: string;
   readTime: string;
@@ -27,6 +29,7 @@ export type Insight = {
 };
 
 export const insights: readonly Insight[] = [
+  ...ideaGuides,
   {
     slug: "how-to-keep-running-your-business-while-selling-it",
     title: "How to Keep Running Your Business While You’re Selling It",
@@ -93,6 +96,7 @@ export const insights: readonly Insight[] = [
   },
   {
     slug: "how-to-find-your-first-ten-customers",
+    updated: "2026-12-14",
     title: "How I’d find my first ten customers",
     description: "Michael Scott Cohen walks through a golf business idea, the first call he’d make, what he’d charge for a test and how he’d decide whether to keep going.",
     eyebrow: "Starting a business",
@@ -150,6 +154,8 @@ export const insights: readonly Insight[] = [
       intro: "Use this free worksheet to plan your calls and track who agrees to pay. Copy it into your notes or save it as a text file."
     },
     related: [
+      "business-ideas-to-test-on-a-small-budget",
+      "contractor-returns-business",
       "building-and-selling-companies"
     ]
   },

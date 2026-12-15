@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import SiteNav from "@/components/site-nav";
 import SignupForm from "@/components/signup-form";
 import StructuredData from "@/components/structured-data";
+import PickupCalculator from "@/components/pickup-calculator";
 import ResourceLink from "@/components/resource-link";
 import { getInsight, insights } from "@/lib/insights";
 import { DEFAULT_SOCIAL_IMAGE, SITE_URL } from "@/lib/site";
@@ -33,7 +34,7 @@ export default async function InsightPage({ params }: Props) {
   const { slug } = await params;
   const insight = getInsight(slug);
   if (!insight) notFound();
-  const isGuide = Boolean(insight.download || insight.sourceNote);
+  const isGuide = Boolean(insight.download || insight.sourceNote || insight.slug === "contractor-returns-business");
   const url = `${SITE_URL}/insights/${insight.slug}`;
   const schema = [
     {
@@ -46,7 +47,7 @@ export default async function InsightPage({ params }: Props) {
       image: DEFAULT_SOCIAL_IMAGE,
       datePublished: insight.published,
       dateModified: insight.updated ?? insight.published,
-      author: { "@id": `${SITE_URL}/#person` },
+      author: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: "Michael Scott Cohen", url: `${SITE_URL}/about` },
       publisher: { "@id": `${SITE_URL}/#person` },
       mainEntityOfPage: url,
     },
@@ -81,6 +82,7 @@ export default async function InsightPage({ params }: Props) {
               <section className="guide-section" id={`section-${i + 1}`} key={section.heading}>
                 <h2 id={section.anchor}>{section.heading}</h2>
                 {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                {section.anchor === "pickup-calculator" && <PickupCalculator />}
                 {section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
                 {section.table && <><p className="guide-table-hint">Swipe the table to see all columns.</p><div className="guide-table-wrap" role="region" aria-label={section.table.caption} tabIndex={0}><table className="guide-table"><caption>{section.table.caption}</caption><thead><tr>{section.table.headers.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{section.table.rows.map((row) => <tr key={row[0]}>{row.map((cell, c) => c === 0 ? <th key={c} scope="row">{cell}</th> : <td key={c}>{cell}</td>)}</tr>)}</tbody></table></div></>}
                 {section.links?.map((link) => (
@@ -89,6 +91,7 @@ export default async function InsightPage({ params }: Props) {
               </section>
             ))}
             {insight.slug==="how-to-find-your-first-ten-customers"&&<p><Link className="text-link" href="/tools/first-ten-customers">Plan your first ten calls and download your notes →</Link></p>}
+            {insight.series === "would-you-build-it" && <aside className="guide-author" aria-label="About the series"><p><Link href="/about">Michael Scott Cohen</Link> co-founded Harper+Scott and Local Weather. In <Link href="/ideas">Would You Build It?</Link> he shares a business idea a day and how he’d test it with a first customer.</p></aside>}
             {insight.sourceNote && <aside className="guide-author" aria-label="About the author"><p><strong>Michael Scott Cohen</strong> is the co-founder of <Link href="/companies/harper-scott">Harper+Scott</Link>, acquired by BDA in September 2025, and the author of <Link href="/book">So You Want to Sell Branded Merch</Link>.</p><p>{insight.sourceNote} <Link href="/book-resources">Explore the book’s free reader resources.</Link></p><p><Link href="/media">Author biography and media resources →</Link></p></aside>}
             {insight.related && <section className="guide-related"><h2>Keep reading</h2><ul>{insight.related.map((slug) => { const related = getInsight(slug); return related ? <li key={slug}><Link href={`/insights/${slug}`}>{related.title}</Link></li> : null; })}</ul></section>}
           </div>

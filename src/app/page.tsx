@@ -23,6 +23,7 @@ export default function Home() {
             <p className="intro">{profile.intro}</p>
             <p>When someone tells me about a business they want to start, I have two questions. Who would you call first? What would you make on that first sale?</p>
             <div className="hero-resources" aria-label="Founder resources">
+              <Link href="/ideas">Browse my daily business ideas <Arrow /></Link>
               <Link href="/tools">Explore my founder tools <Arrow /></Link>
               <Link href="/tools/start-with-500">How I’d start with $500 <Arrow /></Link>
               <Link href="/insights/how-to-find-your-first-ten-customers">Find your first ten customers <Arrow /></Link>
@@ -115,7 +116,7 @@ export default function Home() {
         <Shell>
           <div className="section-head"><p className="kicker">Inside the work</p><h2>Practical ideas for founders and operators.</h2></div>
           <div className="press-grid">
-            {insights.slice(0, 3).map((insight) => <Link href={`/insights/${insight.slug}`} key={insight.slug}><span>{insight.eyebrow}</span><h3>{insight.title}</h3><span>Read insight <Arrow /></span></Link>)}
+            {insights.filter(item => item.slug !== "contractor-returns-business").slice(0, 3).map((insight) => <Link href={`/insights/${insight.slug}`} key={insight.slug}><span>{insight.eyebrow}</span><h3>{insight.title}</h3><span>Read insight <Arrow /></span></Link>)}
           </div>
           <p className="home-insights-all"><Link href="/insights">Explore all insights <Arrow /></Link></p>
         </Shell>

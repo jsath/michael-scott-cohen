@@ -22,3 +22,15 @@
 .media-assets figure{margin:0}.media-assets img{max-width:100%;height:280px;object-fit:contain;object-position:left bottom}.media-assets figcaption{margin-top:16px}
 @media(max-width:650px){.guide-page .content-hero h1,.media-page .content-hero h1{font-size:2.9rem}.guide-toc ol{columns:1}.media-assets{grid-template-columns:1fr}.guide-table th,.guide-table td{padding:12px 10px}.article-body .guide-table-hint{display:block;font-size:.85rem;color:#596069;margin:20px 0 -12px}}
 @media print{.site-nav,.inline-cta,.guide-tools,.guide-related,.article-body .guide-table-hint{display:none}.content-page{padding:0}.content-hero{padding-top:0}.guide-page .content-hero h1,.media-page .content-hero h1{font-size:32pt}.content-shell{width:100%}.article-body{padding-top:24px}.guide-table-wrap{overflow:visible}.guide-table th,.guide-table td{min-width:0}.article-body section{break-inside:avoid}.guide-toc{display:none}}
+
+.pickup {margin:2rem 0;padding:clamp(18px,4vw,32px);background:#f1ede5;border-top:3px solid #194f48;color:#102236;border-radius:3px}
+.pickup h3 {font:500 1.85rem/1.08 var(--font-newsreader),Georgia,serif;letter-spacing:-.02em;margin:0 0 .5rem}
+.article-body .pickup p {font-size:.95rem;line-height:1.5;margin:.65rem 0}
+.pickup-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px;margin:1.3rem 0}
+.pickup-grid label,.pickup-grid dt {font-size:.9rem;font-weight:600}
+.pickup-grid input {display:block;width:100%;min-width:0;box-sizing:border-box;padding:11px 10px;border-radius:5px;border:1px solid #8d928e;font:500 1.06rem/1.4 var(--font-schibsted),Arial,sans-serif;color:#102236;background:white;margin-top:5px}
+.pickup dl {border-top:1px solid #c1beb7;padding-top:1.1rem}
+.pickup dd {margin:4px 0 0;font-weight:650;font-size:clamp(1.2rem,3.7vw,1.72rem);font-variant-numeric:tabular-nums;color:#144e45;overflow-wrap:anywhere}
+.pickup button {font:inherit;font-size:.95rem;min-height:44px;background:transparent;border:0;padding:0;color:#174c46;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.pickup :focus-visible {outline:2px solid #174c46;outline-offset:4px}
+@media(max-width:420px){.pickup-grid{gap:13px 12px}.pickup-grid label,.pickup-grid dt{font-size:.8rem}}
