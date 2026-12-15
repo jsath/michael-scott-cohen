@@ -14,6 +14,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [`${SITE_URL}/images/michael-hero-latest.jpg`],
     },
     {
+      url: `${SITE_URL}/ideas`,
+      lastModified: "2026-12-14",
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+    {
       url: `${SITE_URL}/about`,
       lastModified: CONTENT_DATES.about,
       changeFrequency: "monthly",
