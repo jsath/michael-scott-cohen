@@ -36,7 +36,7 @@ export default function Home() {
                 <p>Every Sunday I write about finding customers, building companies and deciding when to sell.</p>
               </div>
               <SignupForm id="hero-email" />
-              <small>Free. Free every Sunday. Unsubscribe anytime.</small>
+              <small>Free every Sunday. Unsubscribe anytime.</small>
               <Link className="hero-issues-link" href="/newsletter#selected-issues">Read selected issues <span aria-hidden="true">→</span></Link>
             </div>
           </div>

@@ -4,6 +4,15 @@ import { readFile } from "node:fs/promises";
 import { withEpisodeIndex } from "../src/lib/episode-index.ts";
 
 const html = await readFile("src/app/ideas/library.html", "utf8");
+test("the indexed tools page leads directly to the series, the worked example and the pickup calculator", async () => {
+  const tools = await readFile("src/app/tools/page.tsx", "utf8");
+  for (const path of ["/ideas", "/insights/business-ideas-to-test-on-a-small-budget", "/insights/contractor-returns-business#pickup-calculator", "/insights/how-to-find-your-first-ten-customers#sephora"]) {
+    assert.ok(tools.includes('href="' + path + '"'));
+  }
+  const guide = await readFile("src/lib/insights.ts", "utf8");
+  assert.ok(guide.includes('anchor: "sephora"'));
+  assert.ok(guide.includes("7494732545813565440"));
+});
 test("every published idea and its original Reel can be read without JavaScript", () => {
   const page = withEpisodeIndex(html);
   const content = page.split('<details id="episodes">')[1].split("</details>")[0];

@@ -65,7 +65,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...core,
-    ...["/tools",...tools.map(t=>"/tools/"+t.slug)].map(path=>({url:SITE_URL+path,lastModified:CONTENT_DATES.founderGuide,priority:0.85})),
+    ...["/tools",...tools.map(t=>"/tools/"+t.slug)].map(path=>({url:SITE_URL+path,lastModified:path === "/tools" ? "2026-12-14" : CONTENT_DATES.founderGuide,priority:0.85})),
     ...insights.map((item) => ({
       url: `${SITE_URL}/insights/${item.slug}`,
       lastModified: item.updated ?? item.published,

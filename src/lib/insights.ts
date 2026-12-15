@@ -98,10 +98,10 @@ export const insights: readonly Insight[] = [
     slug: "how-to-find-your-first-ten-customers",
     updated: "2026-12-14",
     title: "How I’d find my first ten customers",
-    description: "Michael Scott Cohen walks through a golf business idea, the first call he’d make, what he’d charge for a test and how he’d decide whether to keep going.",
+    description: "How a small Sephora order grew at Harper+Scott, plus a sample call, a golf demo offer and a worksheet for finding ten potential customers.",
     eyebrow: "Starting a business",
     published: "2026-12-09",
-    readTime: "3 min read",
+    readTime: "4 min read",
     lede: "You could get ten golf simulators to say yes to this idea and still have zero customers. I’ll explain.",
     sections: [
       {
@@ -110,6 +110,19 @@ export const insights: readonly Insight[] = [
           "Would you spend $600 on a driver you’ve never hit? If you’re a small golf brand selling online, that’s a pretty big problem.",
           "On Day 70 of my business idea series, I suggested putting demo clubs in independent golf simulators. You’re already there hitting balls. Try the new driver against yours. If you like it, you can order it right there.",
           "Now, if I were starting this tomorrow, my first instinct would probably be to call the guy who owns the simulator near me. I’d need his permission. But in this version of the business, the golf brand pays me. That changes my first ten calls."
+        ]
+      },
+      {
+        heading: "What our first order from Sephora taught me",
+        anchor: "sephora",
+        paragraphs: [
+          "At Harper+Scott, we decided to focus on beauty. Our first project for Sephora was a small rush job for a store opening at 60th and Lexington in New York. A store opening gives you a very clear deadline. Get the order there a day late and what good is it?",
+          "We got another shot, then another. Sephora eventually became our biggest customer. I tell that story because the size of the first check would have told me very little about what we could do together.",
+          "So when I make a list of ten buyers, I put a date next to each name. A store opening. A trade show. A demo day. If I can’t explain why that person might need me this month, I keep looking."
+        ],
+        links: [
+          { label: "Read my account of that first Sephora order", href: "https://www.linkedin.com/posts/mcohen3_our-first-order-from-sephora-was-small-activity-7494732545813565440-RuT1" },
+          { label: "See chapter 3 of So You Want to Sell Branded Merch", href: "/book#chapter-3" }
         ]
       },
       {
