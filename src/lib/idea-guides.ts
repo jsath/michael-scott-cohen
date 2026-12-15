@@ -108,6 +108,16 @@ export const ideaGuides: readonly Insight[] = [
         ]
       },
       {
+        heading: "Would you make the trip for a $200 refund?",
+        anchor: "small-refund",
+        paragraphs: [
+          "A good objection came up in the comments on Day 71. What if there’s only a couple hundred dollars left on a job? And if the contractor can use those supplies next week, why return them at all?",
+          "Say the supplier refunds $200. My 20% fee is $40. If the trip costs $60, I’ve lost $20 before I pay myself. Even a $300 refund only covers the trip.",
+          "I’d ask two questions before I say yes. What’s left after you set aside everything you can use on the next job? Can this pickup go on a route I’m already driving? If the answers are one unopened box and a dedicated trip across town, I’d pass."
+        ],
+        links: [{ href: "#pickup-calculator", label: "Compare the $200 and $5,000 refunds" }]
+      },
+      {
         heading: "Three things I’d settle before pickup",
         paragraphs: ["I’d start with one supplier and one job. I’d want three answers in writing."],
         bullets: [

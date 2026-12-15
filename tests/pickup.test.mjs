@@ -7,6 +7,8 @@ test("fee is charged on actual refunds and includes expenses in hourly earnings"
   assert.equal(pricePickup(5000, 20, 0, 1).retained, 4000);
   assert.equal(pricePickup(1500, 20, 60, 6).perHour, 40);
   assert.equal(pricePickup(0, 20, 60, 6).perHour, -10);
+  assert.equal(pricePickup(200, 20, 60, 6).balance, -20);
+  assert.equal(pricePickup(300, 20, 60, 6).balance, 0);
   assert.equal(pricePickup(45.23, 20, 0, 1).fee, 9.05);
 });
 test("missing, out-of-range and non-finite inputs never yield apparent earnings", () => {
